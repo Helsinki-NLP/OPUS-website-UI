@@ -70,7 +70,7 @@ export default function SampleClient({
   const backHref =
     mode === "synth"
       ? `/synthetic/${corpus}/${version}`
-      : `/datasets/${corpus}?pair=${String(langpair).replaceAll("-", "_")}`;
+      : `/datasets/${encodeURIComponent(corpus)}/${encodeURIComponent(version)}?pair=${String(langpair).replaceAll("-", "_")}`;
 
   return (
     <main className={s.wrap}>
@@ -83,7 +83,7 @@ export default function SampleClient({
                 <Link href={backHref} className={s.corpusLink}>
                   {corpus}
                 </Link>{" "}
-                <span className={s.ver}>v{version}</span>
+                <span className={s.ver}>{version}</span>
               </h1>
 
               <div className={s.actions}>
